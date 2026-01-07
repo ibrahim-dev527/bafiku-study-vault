@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help Center - ATU Past Questions</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span>ATU Past Questions</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="departments.html">Departments</a></li>
+                <li><a href="upload.html">Upload</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html" class="btn-login">Login</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MOBILE SIDE MENU -->
+    <div class="side-menu">
+        <div class="side-menu-header">
+            <h3>Menu</h3>
+            <button class="close-menu">&times;</button>
+        </div>
+        <ul class="side-menu-links">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+            <li><a href="vision.html"><i class="fas fa-eye"></i> Vision</a></li>
+            <li><a href="mission.html"><i class="fas fa-bullseye"></i> Mission</a></li>
+            <li><a href="departments.html"><i class="fas fa-building"></i> Departments</a></li>
+            <li><a href="upload.html"><i class="fas fa-upload"></i> Upload</a></li>
+            <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+            <li><a href="help.html"><i class="fas fa-question-circle"></i> Help</a></li>
+            <li class="settings-toggle">
+                <i class="fas fa-cog"></i> Settings
+                <i class="fas fa-chevron-down arrow"></i>
+            </li>
+            <li class="settings-content">
+                <div class="dark-mode-toggle">
+                    <span>Dark Mode</span>
+                    <label class="switch">
+                        <input type="checkbox" id="darkModeToggle">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </li>
+            <li><a href="login.html" class="mobile-login"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+        </ul>
+    </div>
+
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+        <div class="page-header-overlay"></div>
+        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&h=400&fit=crop" alt="Help Center">
+        <div class="page-header-content">
+            <h1>Help Center</h1>
+            <p>Find answers to your questions</p>
+        </div>
+    </section>
+
+    <!-- SEARCH HELP -->
+    <section class="help-search">
+        <div class="container">
+            <div class="help-search-box">
+                <h2>How can we help you?</h2>
+                <div class="search-input-wrapper">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="helpSearch" placeholder="Search for help articles...">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HELP CATEGORIES -->
+    <section class="help-categories">
+        <div class="container">
+            <h2 class="section-title">Popular Topics</h2>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-download"></i>
+                    </div>
+                    <h3>Downloading Questions</h3>
+                    <p>Learn how to find and download past questions</p>
+                    <a href="#download-help" class="category-link">View Articles <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-upload"></i>
+                    </div>
+                    <h3>Uploading Content</h3>
+                    <p>Guidelines for submitting past questions</p>
+                    <a href="#upload-help" class="category-link">View Articles <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <h3>Account & Login</h3>
+                    <p>Managing your account and login issues</p>
+                    <a href="#account-help" class="category-link">View Articles <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-bug"></i>
+                    </div>
+                    <h3>Technical Issues</h3>
+                    <p>Troubleshooting common technical problems</p>
+                    <a href="#technical-help" class="category-link">View Articles <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="faq-section" id="faq">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+
+            <!-- Download Help -->
+            <div class="faq-category" id="download-help">
+                <h3 class="faq-category-title"><i class="fas fa-download"></i> Downloading Questions</h3>
+                <div class="faq-items">
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>How do I download past questions?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>To download past questions:</p>
+                            <ol>
+                                <li>Navigate to the Departments page</li>
+                                <li>Use filters to find your course (by department, level, or year)</li>
+                                <li>Click on the "Download" button for questions or answers</li>
+                                <li>The PDF will be saved to your device</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Can I preview questions before downloading?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Yes! Click the "Preview" button on any course card to view the questions in your browser before downloading. This helps you confirm it's the right material before saving it to your device.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Are all downloads free?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Absolutely! All past questions and answers on this platform are completely free. This is part of Mr. Bafiku's commitment to making education accessible to every ATU student.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>What if I can't find past questions for my course?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>If your course isn't available yet, you can:</p>
+                            <ul>
+                                <li>Request it through the Contact page</li>
+                                <li>Upload questions if you have them (Upload page)</li>
+                                <li>Check back regularly as we're constantly adding new content</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upload Help -->
+            <div class="faq-category" id="upload-help">
+                <h3 class="faq-category-title"><i class="fas fa-upload"></i> Uploading Content</h3>
+                <div class="faq-items">
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>How do I upload past questions?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>To upload past questions:</p>
+                            <ol>
+                                <li>Go to the Upload page</li>
+                                <li>Fill in your personal information</li>
+                                <li>Provide course details (department, code, level, year)</li>
+                                <li>Upload the PDF files (questions and answers if available)</li>
+                                <li>Submit for review</li>
+                            </ol>
+                            <p>Your submission will be reviewed within 24-48 hours.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>What file format should I use?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Only PDF files are accepted. Maximum file size is 10MB per document. Make sure your files are clear and readable before uploading.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Do I need to upload answer sheets?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Answer sheets are optional but highly appreciated! Submissions with answers are prioritized during review. However, you can upload just the questions if that's all you have.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>How long does the review process take?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Most submissions are reviewed within 24-48 hours. You'll receive an email notification once your submission is approved or if any issues need to be addressed.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Account Help -->
+            <div class="faq-category" id="account-help">
+                <h3 class="faq-category-title"><i class="fas fa-user-circle"></i> Account & Login</h3>
+                <div class="faq-items">
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Do I need an account to download questions?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>No! You can browse and download past questions without creating an account. However, creating an account allows you to save favorites, track your downloads, and receive notifications about new content.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>How do I create an account?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Click on the "Login" button in the navigation menu, then select "Register" or "Sign Up". Fill in your details including your ATU student email address. You'll receive a verification email to activate your account.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>I forgot my password. What should I do?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>On the login page, click "Forgot Password?". Enter your email address and you'll receive instructions to reset your password. If you don't receive the email, check your spam folder or contact support.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technical Help -->
+            <div class="faq-category" id="technical-help">
+                <h3 class="faq-category-title"><i class="fas fa-bug"></i> Technical Issues</h3>
+                <div class="faq-items">
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>The download button isn't working. What should I do?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Try these solutions:</p>
+                            <ul>
+                                <li>Refresh the page and try again</li>
+                                <li>Clear your browser cache and cookies</li>
+                                <li>Try a different browser (Chrome, Firefox, Safari)</li>
+                                <li>Check your internet connection</li>
+                                <li>Disable browser extensions that might block downloads</li>
+                            </ul>
+                            <p>If the problem persists, contact us through the Contact page.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>The PDF won't open on my phone. Help!</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Make sure you have a PDF reader app installed on your phone. We recommend:</p>
+                            <ul>
+                                <li>Adobe Acrobat Reader (Android/iOS)</li>
+                                <li>Google PDF Viewer (Android)</li>
+                                <li>Apple Books (iOS)</li>
+                            </ul>
+                            <p>Download one from your app store if needed.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>The website is loading slowly. Why?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Slow loading can be due to:</p>
+                            <ul>
+                                <li>Weak internet connection</li>
+                                <li>Peak usage times (many students accessing at once)</li>
+                                <li>Large PDF files being loaded</li>
+                            </ul>
+                            <p>Try accessing during off-peak hours or contact your internet service provider if the issue persists.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STILL NEED HELP -->
+    <section class="still-need-help">
+        <div class="container">
+            <div class="help-cta">
+                <i class="fas fa-headset"></i>
+                <h2>Still Need Help?</h2>
+                <p>Can't find what you're looking for? Our support team is here to assist you.</p>
+                <div class="help-buttons">
+                    <a href="contact.html" class="btn btn-primary">
+                        <i class="fas fa-envelope"></i> Contact Support
+                    </a>
+                    <a href="tel:0536801965" class="btn btn-secondary">
+                        <i class="fas fa-phone"></i> Call Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>ATU Past Questions</h3>
+                    <p>Empowering Accra Technical University students with easy access to academic resources.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="vision.html">Vision</a></li>
+                        <li><a href="mission.html">Mission</a></li>
+                        <li><a href="departments.html">Departments</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="upload.html">Upload Questions</a></li>
+                        <li><a href="help.html">Help Center</a></li>
+                        <li><a href="login.html">Login</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-user"></i> Bafiku Emmanuel (Mr. Bafiku)</li>
+                        <li><i class="fas fa-phone"></i> 0536801965</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Accra Technical University</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ATU Past Questions - Mr. Bafiku for SRC President. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // FAQ Accordion functionality
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const faqItem = button.parentElement;
+                const isActive = faqItem.classList.contains('active');
+                
+                // Close all FAQ items
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                // Open clicked item if it wasn't active
+                if (!isActive) {
+                    faqItem.classList.add('active');
+                }
+            });
+        });
+
+        // Help search functionality
+        document.getElementById('helpSearch').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question span').textContent.toLowerCase();
+                const answer = item.querySelector('.faq-answer').textContent.toLowerCase();
+                
+                if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

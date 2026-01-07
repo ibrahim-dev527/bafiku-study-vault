@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Departments & Past Questions - ATU</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span>ATU Past Questions</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="departments.html" class="active">Departments</a></li>
+                <li><a href="upload.html">Upload</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html" class="btn-login">Login</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MOBILE SIDE MENU -->
+    <div class="side-menu">
+        <div class="side-menu-header">
+            <h3>Menu</h3>
+            <button class="close-menu">&times;</button>
+        </div>
+        <ul class="side-menu-links">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+            <li><a href="vision.html"><i class="fas fa-eye"></i> Vision</a></li>
+            <li><a href="mission.html"><i class="fas fa-bullseye"></i> Mission</a></li>
+            <li><a href="departments.html"><i class="fas fa-building"></i> Departments</a></li>
+            <li><a href="upload.html"><i class="fas fa-upload"></i> Upload</a></li>
+            <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+            <li><a href="help.html"><i class="fas fa-question-circle"></i> Help</a></li>
+            <li class="settings-toggle">
+                <i class="fas fa-cog"></i> Settings
+                <i class="fas fa-chevron-down arrow"></i>
+            </li>
+            <li class="settings-content">
+                <div class="dark-mode-toggle">
+                    <span>Dark Mode</span>
+                    <label class="switch">
+                        <input type="checkbox" id="darkModeToggle">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </li>
+            <li><a href="login.html" class="mobile-login"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+        </ul>
+    </div>
+
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+        <div class="page-header-overlay"></div>
+        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1200&h=400&fit=crop" alt="Departments">
+        <div class="page-header-content">
+            <h1>Departments & Past Questions</h1>
+            <p>Browse and download past questions from all departments</p>
+        </div>
+    </section>
+
+    <!-- SEARCH & FILTER SECTION -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchCourse" placeholder="Search for courses, departments, or levels...">
+            </div>
+            
+            <div class="filter-controls">
+                <div class="filter-group">
+                    <label><i class="fas fa-building"></i> Department:</label>
+                    <select id="deptFilter">
+                        <option value="all">All Departments</option>
+                        <option value="accounting">Accounting</option>
+                        <option value="business">Business Administration</option>
+                        <option value="marketing">Marketing</option>
+                        <option value="finance">Finance</option>
+                        <option value="it">Information Technology</option>
+                        <option value="engineering">Engineering</option>
+                        <option value="fashion">Fashion & Design</option>
+                        <option value="hospitality">Hospitality Management</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label><i class="fas fa-layer-group"></i> Level:</label>
+                    <select id="levelFilter">
+                        <option value="all">All Levels</option>
+                        <option value="100">Level 100</option>
+                        <option value="200">Level 200</option>
+                        <option value="300">Level 300</option>
+                        <option value="400">Level 400</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label><i class="fas fa-calendar"></i> Year:</label>
+                    <select id="yearFilter">
+                        <option value="all">All Years</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                        <option value="2022">2022</option>
+                        <option value="2021">2021</option>
+                    </select>
+                </div>
+
+                <button class="reset-filters" onclick="resetFilters()">
+                    <i class="fas fa-redo"></i> Reset Filters
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- COURSES SECTION -->
+    <section class="courses-section">
+        <div class="container">
+            <h2 class="section-title">Available Past Questions</h2>
+            <p class="results-count"><span id="courseCount">48</span> courses found</p>
+
+            <div class="courses-grid" id="coursesGrid">
+                
+                <!-- ACCOUNTING DEPARTMENT -->
+                <div class="course-card" data-department="accounting" data-level="100" data-year="2024">
+                    <div class="course-header">
+                        <div class="course-dept-badge accounting">
+                            <i class="fas fa-calculator"></i>
+                            <span>Accounting</span>
+                        </div>
+                        <span class="course-level">Level 100</span>
+                    </div>
+                    <h3>Advance Financial Accounting I</h3>
+                    <p class="course-code">ACC 101</p>
+                    <p class="course-description">Introduction to basic accounting principles, double-entry bookkeeping, and financial statements preparation.</p>
+                    <div class="course-meta">
+                        <span><i class="fas fa-calendar"></i> 2024</span>
+                        <span><i class="fas fa-download"></i> 245 downloads</span>
+                    </div>
+                    <div class="course-actions">
+                        <button class="btn-preview" data-pdf="" onclick="previewPDF(this)">
+                            <i class="fas fa-eye"></i> Preview
+                        </button>
+                        <button class="btn-download" onclick="downloadFile('ACC101_Questions.pdf')">
+                            <i class="fas fa-download"></i> Questions
+                        </button>
+                        <button class="btn-download" onclick="downloadFile('ACC101_Answers.pdf')">
+                            <i class="fas fa-file-alt"></i> Answers
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card" data-department="accounting" data-level="200" data-year="2024">
+                    <div class="course-header">
+                        <div class="course-dept-badge accounting">
+                            <i class="fas fa-calculator"></i>
+                            <span>Accounting</span>
+                        </div>
+                        <span class="course-level">Level 200</span>
+                    </div>
+                    <h3>Cost Accounting</h3>
+                    <p class="course-code">ACC 201</p>
+                    <p class="course-description">Cost concepts, cost behavior, job order costing, process costing, and cost-volume-profit analysis.</p>
+                    <div class="course-meta">
+                        <span><i class="fas fa-calendar"></i> 2024</span>
+                        <span><i class="fas fa-download"></i> 198 downloads</span>
+                    </div>
+                    <div class="course-actions">
+                        <button class="btn-preview" data-pdf="#" onclick="previewPDF(this)">
+                            <i class="fas fa-eye"></i> Preview
+                        </button>
+                        <button class="btn-download" onclick="downloadFile('ACC201_Questions.pdf')">
+                            <i class="fas fa-download"></i> Questions
+                        </button>
+                        <button class="btn-download" onclick="downloadFile('ACC201_Answers.pdf')">
+                            <i class="fas fa-file-alt"></i> Answers
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card" data-department="accounting" data-level="300" data-year="2023">
+                    <div class="course-header">
+                        <div class="course-dept-badge accounting">
+                            <i class="fas fa-calculator"></i>
+                            <span>Accounting</span>
+                        </div>
+                        <span class="course-level">Level 300</span>
+                    </div>
+                    <h3>Auditing & Assurance</h3>
+                    <p class="course-code">ACC 301</p>
+                    <p class="course-description">Auditing standards, internal controls, audit procedures, and professional ethics in auditing.</p>
+                    <div class="course-meta">
+                        <span><i class="fas fa-calendar"></i> 2023</span>
+                        <span><i class="fas fa-download"></i> 176 downloads</span>
+                    </div>
+                    <div class="course-actions">
+                        <button class="btn-preview" data-pdf="#" onclick="previewPDF(this)">
+                            <i class="fas fa-eye"></i> Preview
+                        </button>
+                        <button class="btn-download" onclick="downloadFile('ACC301_Questions.pdf')">
+                            <i class="fas fa-download"></i> Questions
+                        </button>
+                        <button class="btn-download" onclick="downloadFile('ACC301_Answers.pdf')">
+                            <i class="fas fa-file-alt"></i> Answers
+                        </button>
+                    </div>
+                </div>
+
+                <!-- BUSINESS ADMINISTRATION -->
+                <div class="course-card" data-department="business" data-level="100" data-year="2024">
+                    <div class="course-header">
+                        <div class="course-dept-badge business">
+                            <i class="fas fa-briefcase"></i>
+                            <span>Business Admin</span>
+                        </div>
+                        <span class="course-level">Level 100</span>
+                    </div>
+                    <h3>Introduction to Business</h3>
+                    <p class="course-code">BUS 101</p>
+                    <p class="course-description">Fundamentals of business, organizational structures, business ethics, and entrepreneurship basics.</p>
+                    <div class="course-meta">
+                        <span><i class="fas fa-calendar"></i> 2024</span>
+                        <span><i class="fas fa-download"></i> 312 downloads</span>
+                    </div>
+                    <div class="course-actions">
+                        <button class="btn-preview" data-pdf="#" onclick="previewPDF(this)">
+                            <i class="fas fa-eye"></i> Preview
+                        </button>
+                        <button class="btn-download" onclick="downloadFile('BUS101_Questions.pdf')">
+                            <i class="fas fa-download"></i> Questions
+                        </button>
+                        <button class="btn-download" onclick="downloadFile('BUS101_Answers.pdf')">
+                            <i class="fas fa-file-alt"></i> Answers
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card" data-department="business" data-level="200" data-year="2024">
+                    <div class="course-header">
+                        <div class="course-dept-badge business">
+                            <i class="fas fa-briefcase"></i>
+                            <span>Business Admin</span>
+                        </div>
+                        <span class="course-level">Level 200</span>
+                    </div>
+                    <h3>Business Management</h3>
+                    <p class="course-code">BUS 201</p>
+                    <p class="course-description">Management principles, planning, organizing, leading, controlling, and decision-making processes.</p>
+                    <div class="course-meta">
+                        <span><i class="fas fa-calendar"></i> 2024</span>
+                        <span><i class="fas fa-download"></i> 267 downloads</span>
+                    </div>
+                    <div class="course-actions">
+                        <button class="btn-preview" data-pdf="#" onclick="previewPDF(this)">
+                            <i class="fas fa-eye"></i> Preview
+                        </button>
+                        <button class="btn-download" onclick="downloadFile('BUS201_Questions.pdf')">
+                            <i class="fas fa-download"></i> Questions
+                        </button>
+                        <button class="btn-download" onclick="downloadFile('BUS201_Answers.pdf')">
+                            <i class="fas fa-file-alt"></i> Answers
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card" data-department="business" data-level="300" data-year="2023">
+                    <div class="course-header">
+                        <div class="course-dept-badge business">
+                            <i class="fas fa-briefcase"></i>
+                            <span>Business Admin</span>
+                        </div>
+                        <span class="course-level">Level 300</span>
+                    </div>
+                    <h3>Strategic Management</h3>
+                    <p class="course-code">BUS 301</p>
+                    <p class="course-description">Business strategy formulation, competitive analysis, strategic planning, and implementation.</p>
+                    <div class="course-meta">
+                        <span><i class="fas fa-calendar"></i> 2023</span>
+                        <span><i class="fas fa-download"></i> 201 downloads</span>
+                    </div>
+                    <div class="course-actions">
+                        <button class="btn-preview" data-pdf="#" onclick="previewPDF(this)">
+                            <i class="fas fa-eye"></i> Preview
+                        </button>
+                        <button class="btn-download" onclick="downloadFile('BUS301_Questions.pdf')">
+                            <i class="fas fa-download"></i> Questions
+                        </button>
+                        <button class="btn-download" onclick="downloadFile('BUS301_Answers.pdf')">
+                            <i class="fas fa-file-alt"></i> Answers
+                        </button>
+                    </div>
+                </div>
+
+                <!-- MARKETING -->
+                <div class="course-card" data-department="marketing" data-level="100" data-year="2024">
+                    <div class="course-header">
+                        <div class="course-dept-badge marketing">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Marketing</span>
+                        </div>
+                        <span class="course-level">Level 100</span>
+                    </div>
+                    <h3>Principles of Marketing</h3>
+                    <p class="course-code">MKT 101</p>
+                    <p class="course-description">Marketing concepts, consumer behavior, market segmentation, and the 4Ps of marketing.</p>
+                    <div class="course-meta">
+                        <span><i class="fas fa-calendar"></i> 2024</span>
+                        <span><i class="fas fa-download"></i> 289 downloads</span>
+                    </div>
+                    <div class="course-actions">
+                        <button class="btn-preview" data-pdf="#" onclick="previewPDF(this)">
+                            <i class="fas fa-eye"></i> Preview
+                        </button>
+                        <button class="btn-download" onclick="downloadFile('MKT101_Questions.pdf')">
+                            <i class="fas fa-download"></i> Questions
+                        </button>
+                        <button class="btn-download" onclick="downloadFile('MKT101_Answers.pdf')">
+                            <i class="fas fa-file-alt"></i> Answers
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card" data-department="marketing" data-level="200" data-year="2024">
+                    <div class="course-header">
+                        <div class="course-dept-badge marketing">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Marketing</span>
+                        </div>
+                        <span class="course-level">Level 200</span>
+                    </div>
+                    <h3>Digital Marketing</h3>
+                    <p class="course-code">MKT 201</p>
+                    <p class="course-description">Social media marketing, SEO, email marketing, content marketing, and digital advertising strategies.</p>
+                    <div class="course-meta">
+                        <span><i class="fas fa-calendar"></i> 2024</span>
+                        <span><i class="fas fa-download"></i> 334 downloads</span>
+                    </div>
+                    <div class="course-actions">
+                        <button class="btn-preview" data-pdf="#" onclick="previewPDF(this)">
+                            <i class="fas fa-eye"></i> Preview
+                        </button>
+                        <button class="btn-download" onclick="downloadFile('MKT201_Questions.pdf')">
+                            <i class="fas fa-download"></i> Questions
+                        </button>
+                        <button class="btn-download" onclick="downloadFile('MKT201_Answers.pdf')">
+                            <i class="fas fa-file-alt"></i> Answers
+                        </button>
+                    </div>
+                </div>
+
+                <!-- FINANCE -->
+                <div class="course-card" data-department="finance" data-level="100" data-year="2024">
+                    <div class="course-header">
+                        <div class="course-dept-badge finance">
+                            <i class="fas fa-coins"></i>
+                            <span>Finance</span>
+                        </div>
+                        <span class="course-level">Level 100</span>
+                    </div>
+                    <h3>Introduction to Finance</h3>
+                    <p class="course-code">FIN 101</p>
+                    <p class="course-description">Financial markets, time value of money, financial statements analysis, and investment basics.</p>
+                    <div class="course-meta">
+                        <span><i class="fas fa-calendar"></i> 2024</span>
+                        <span><i class="fas fa-download"></i> 256 downloads</span>
+                    </div>
+                    <div class="course-actions">
+                        <button class="btn-preview" data-pdf="#" onclick="previewPDF(this)">
+                            <i class="fas fa-eye"></i> Preview
+                        </button>
+                        <button class="btn-download" onclick="downloadFile('FIN101_Questions.pdf')">
+                            <i class="fas fa-download"></i> Questions
+                        </button>
+                        <button class="btn-download" onclick="downloadFile('FIN101_Answers.pdf')">
+                            <i class="fas fa-file-alt"></i> Answers
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card" data-department="finance" data-level="200" data-year="2023">
+                    <div class="course-header">
+                        <div class="course-dept-badge finance">
+                            <i class="fas fa-coins"></i>
+                            <span>Finance</span>
+                        </div>
+                        <span class="course-level">Level 200</span>
+                    </div>
+                    <h3>Corporate Finance</h3>
+                    <p class="course-code">FIN 201</p>
+                    <p class="course-description">Capital budgeting, cost of capital, capital structure, dividend policy, and working capital management.</p>
+                    <div class="course-meta">
+                        <span><i class="fas fa-calendar"></i> 2023</span>
+                        <span><i class="fas fa-download"></i> 223 downloads</span>
+                    </div>
+                    <div class="course-actions">
+                        <button class="btn-preview" data-pdf="#" onclick="previewPDF(this)">
+                            <i class="fas fa-eye"></i> Preview
+                        </button>
+                        <button class="btn-download" onclick="downloadFile('FIN201_Questions.pdf')">
+                            <i class="fas fa-download"></i> Questions
+                        </button>
+                        <button class="btn-download" onclick="downloadFile('FIN201_Answers.pdf')">
+                            <i class="fas fa-file-alt"></i> Answers
+                        </button>
+                    </div>
+                </div>
+
+                <!-- INFORMATION TECHNOLOGY -->
+                <div class="course-card" data-department="it" data-level="100" data-year="2024">
+                    <div class="course-header">
+                        <div class="course-dept-badge it">
+                            <i class="fas fa-laptop-code"></i>
+                            <span>IT</span>
+                        </div>
+                        <span class="course-level">Level 100</span>
+                    </div>
+                    <h3>Introduction to Programming</h3>
+                    <p class="course-code">IT 101</p>
+                    <p class="course-description">Programming fundamentals, algorithms, data structures, and introduction to Python/Java.</p>
+                    <div class="course-meta">
+                        <span><i class="fas fa-calendar"></i> 2024</span>
+                        <span><i class="fas fa-download"></i> 401 downloads</span>
+                    </div>
+                    <div class="course-actions">
+                        <button class="btn-preview" data-pdf="#" onclick="previewPDF(this)">
+                            <i class="fas fa-eye"></i> Preview
+                        </button>
+                        <button class="btn-download" onclick="downloadFile('IT101_Questions.pdf')">
+                            <i class="fas fa-download"></i> Questions
+                        </button>
+                        <button class="btn-download" onclick="downloadFile('IT101_Answers.pdf')">
+                            <i class="fas fa-file-alt"></i> Answers
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card" data-department="it" data-level="200" data-year="2024">
+                    <div class="course-header">
+                        <div class="course-dept-badge it">
+                            <i class="fas fa-laptop-code"></i>
+                            <span>IT</span>
+                        </div>
+                        <span class="course-level">Level 200</span>
+                    </div>
+                    <h3>Database Management Systems</h3>
+                    <p class="course-code">IT 201</p>
+                    <p class="course-description">SQL, database design, normalization, ER diagrams, and database administration.</p>
+                    <div class="course-meta">
+                        <span><i class="fas fa-calendar"></i> 2024</span>
+                        <span><i class="fas fa-download"></i> 367 downloads</span>
+                    </div>
+                    <div class="course-actions">
+                        <button class="btn-preview" data-pdf="#" onclick="previewPDF(this)">
+                            <i class="fas fa-eye"></i> Preview
+                        </button>
+                        <button class="btn-download" onclick="downloadFile('IT201_Questions.pdf')">
+                            <i class="fas fa-download"></i> Questions
+                        </button>
+                        <button class="btn-download" onclick="downloadFile('IT201_Answers.pdf')">
+                            <i class="fas fa-file-alt"></i> Answers
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card" data-department="it" data-level="300" data-year="2023">
+                    <div class="course-header">
+                        <div class="course-dept-badge it">
+                            <i class="fas fa-laptop-code"></i>
+                            <span>IT</span>
+                        </div>
+                        <span class="course-level">Level 300</span>
+                    </div>
+                    <h3>Web Development</h3>
+                    <p class="course-code">IT 301</p>
+                    <p class="course-description">HTML, CSS, JavaScript, responsive design, front-end frameworks, and web application development.</p>
+                    <div class="course-meta">
+                        <span><i class="fas fa-calendar"></i> 2023</span>
+                        <span><i class="fas fa-download"></i> 445 downloads</span>
+                    </div>
+                    <div class="course-actions">
+                        <button class="btn-preview" data-pdf="#" onclick="previewPDF(this)">
+                            <i class="fas fa-eye"></i> Preview
+                        </button>
+                        <button class="btn-download" onclick="downloadFile('IT301_Questions.pdf')">
+                            <i class="fas fa-download"></i> Questions
+                        </button>
+                        <button class="btn-download" onclick="downloadFile('IT301_Answers.pdf')">
+                            <i class="fas fa-file-alt"></i> Answers
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Add more courses for other departments following the same pattern -->
+                <!-- Engineering, Fashion, Hospitality courses can be added here -->
+                
+            </div>
+
+            <!-- Load More Button -->
+            <div class="load-more-container">
+                <button class="btn btn-primary load-more-btn" onclick="loadMoreCourses()">
+                    <i class="fas fa-plus-circle"></i> Load More Courses
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta">
+        <div class="container">
+            <h2>Can't Find What You're Looking For?</h2>
+            <p>Help us expand our library! Upload past questions and contribute to the ATU community.</p>
+            <div class="cta-buttons">
+                <a href="upload.html" class="btn btn-primary">Upload Questions</a>
+                <a href="contact.html" class="btn btn-secondary">Request a Course</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>ATU Past Questions</h3>
+                    <p>Empowering Accra Technical University students with easy access to academic resources.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="vision.html">Vision</a></li>
+                        <li><a href="mission.html">Mission</a></li>
+                        <li><a href="departments.html">Departments</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="upload.html">Upload Questions</a></li>
+                        <li><a href="help.html">Help Center</a></li>
+                        <li><a href="login.html">Login</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-user"></i> Bafiku Emmanuel (Mr. Bafiku)</li>
+                        <li><i class="fas fa-phone"></i> 0536801965</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Accra Technical University</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ATU Past Questions - Mr. Bafiku for SRC President. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Filter functionality specific to departments page
+        function resetFilters() {
+            document.getElementById('deptFilter').value = 'all';
+            document.getElementById('levelFilter').value = 'all';
+            document.getElementById('yearFilter').value = 'all';
+            document.getElementById('searchCourse').value = '';
+            filterCourses();
+        }
+
+        function filterCourses() {
+            const dept = document.getElementById('deptFilter').value;
+            const level = document.getElementById('levelFilter').value;
+            const year = document.getElementById('yearFilter').value;
+            const search = document.getElementById('searchCourse').value.toLowerCase();
+            
+            const courses = document.querySelectorAll('.course-card');
+            let visibleCount = 0;
+            
+            courses.forEach(course => {
+                const courseDept = course.getAttribute('data-department');
+                const courseLevel = course.getAttribute('data-level');
+                const courseYear = course.getAttribute('data-year');
+                const courseText = course.textContent.toLowerCase();
+                
+                const deptMatch = dept === 'all' || courseDept === dept;
+                const levelMatch = level === 'all' || courseLevel === level;
+               
+                if (deptMatch && levelMatch && yearMatch && searchMatch) {
+                course.style.display = 'block';
+                visibleCount++;
+            } else {
+                course.style.display = 'none';
+            }
+        });
+        
+        document.getElementById('courseCount').textContent = visibleCount;
+    }
+
+    // Add event listeners
+    document.getElementById('deptFilter').addEventListener('change', filterCourses);
+    document.getElementById('levelFilter').addEventListener('change', filterCourses);
+    document.getElementById('yearFilter').addEventListener('change', filterCourses);
+    document.getElementById('searchCourse').addEventListener('input', filterCourses);
+
+    function previewPDF(button) {
+        alert('PDF Preview feature - In production, this would open the PDF in a modal viewer.');
+    }
+
+    function downloadFile(filename) {
+        showNotification(`Downloading ${filename}...`, 'success');
+    }
+
+    function loadMoreCourses() {
+        showNotification('Loading more courses...', 'success');
+    }
+</script>
+</body>
+</html>

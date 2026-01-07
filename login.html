@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - ATU Past Questions</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span>ATU Past Questions</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="departments.html">Departments</a></li>
+                <li><a href="upload.html">Upload</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html" class="btn-login active">Login</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MOBILE SIDE MENU -->
+    <div class="side-menu">
+        <div class="side-menu-header">
+            <h3>Menu</h3>
+            <button class="close-menu">&times;</button>
+        </div>
+        <ul class="side-menu-links">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+            <li><a href="vision.html"><i class="fas fa-eye"></i> Vision</a></li>
+            <li><a href="mission.html"><i class="fas fa-bullseye"></i> Mission</a></li>
+            <li><a href="departments.html"><i class="fas fa-building"></i> Departments</a></li>
+            <li><a href="upload.html"><i class="fas fa-upload"></i> Upload</a></li>
+            <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+            <li><a href="help.html"><i class="fas fa-question-circle"></i> Help</a></li>
+            <li class="settings-toggle">
+                <i class="fas fa-cog"></i> Settings
+                <i class="fas fa-chevron-down arrow"></i>
+            </li>
+            <li class="settings-content">
+                <div class="dark-mode-toggle">
+                    <span>Dark Mode</span>
+                    <label class="switch">
+                        <input type="checkbox" id="darkModeToggle">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </li>
+            <li><a href="login.html" class="mobile-login"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+        </ul>
+    </div>
+
+    <!-- LOGIN SECTION -->
+    <section class="login-section">
+        <div class="container">
+            <div class="login-container">
+                <!-- Login Benefits -->
+                <div class="login-benefits">
+                    <div class="benefits-content">
+                        <h2>Welcome to ATU Past Questions</h2>
+                        <p class="benefits-subtitle">Access thousands of past questions and answers to excel in your studies</p>
+                        
+                        <div class="benefit-list">
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <i class="fas fa-bookmark"></i>
+                                </div>
+                                <div class="benefit-text">
+                                    <h3>Save Favorites</h3>
+                                    <p>Bookmark courses and create your personal study library</p>
+                                </div>
+                            </div>
+
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <i class="fas fa-bell"></i>
+                                </div>
+                                <div class="benefit-text">
+                                    <h3>Get Notifications</h3>
+                                    <p>Receive alerts when new questions are added to your courses</p>
+                                </div>
+                            </div>
+
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div class="benefit-text">
+                                    <h3>Track Progress</h3>
+                                    <p>Monitor your downloads and study patterns</p>
+                                </div>
+                            </div>
+
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="benefit-text">
+                                    <h3>Join Community</h3>
+                                    <p>Connect with fellow students and share resources</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="campaign-message">
+                            <i class="fas fa-quote-left"></i>
+                            <p>"Education should be accessible to every student. This platform is my commitment to making that happen."</p>
+                            <span>- Mr. Bafiku</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Login/Register Forms -->
+                <div class="login-forms">
+                    <div class="form-tabs">
+                        <button class="tab-btn active" id="loginTab">Login</button>
+                        <button class="tab-btn" id="registerTab">Register</button>
+                    </div>
+
+                    <!-- Login Form -->
+                    <div class="form-content" id="loginForm">
+                        <h2>Login to Your Account</h2>
+                        <p class="form-subtitle">Welcome back! Please enter your details.</p>
+
+                        <form id="loginFormElement">
+                            <div class="form-group">
+                                <label for="loginEmail">Email or Student ID</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-envelope"></i>
+                                    <input type="text" id="loginEmail" name="loginEmail" required placeholder="your.email@atu.edu.gh">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="loginPassword">Password</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-lock"></i>
+                                    <input type="password" id="loginPassword" name="loginPassword" required placeholder="Enter your password">
+                                    <button type="button" class="toggle-password" onclick="togglePassword('loginPassword')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="form-options">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="remember">
+                                    <span>Remember me</span>
+                                </label>
+                                <a href="#" class="forgot-link">Forgot password?</a>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-block">
+                                <i class="fas fa-sign-in-alt"></i> Login
+                            </button>
+
+                            <div class="form-divider">
+                                <span>or continue with</span>
+                            </div>
+
+                            <div class="social-login">
+                                <button type="button" class="social-btn google">
+                                    <i class="fab fa-google"></i> Google
+                                </button>
+                                <button type="button" class="social-btn facebook">
+                                    <i class="fab fa-facebook"></i> Facebook
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Register Form -->
+                    <div class="form-content" id="registerForm" style="display: none;">
+                        <h2>Create Your Account</h2>
+                        <p class="form-subtitle">Join the ATU community and start accessing resources.</p>
+
+                        <form id="registerFormElement">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="firstName">First Name *</label>
+                                    <input type="text" id="firstName" name="firstName" required placeholder="John">
+                                </div>
+                                <div class="form-group">
+                                    <label for="lastName">Last Name *</label>
+                                    <input type="text" id="lastName" name="lastName" required placeholder="Doe">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="regEmail">Email Address *</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-envelope"></i>
+                                    <input type="email" id="regEmail" name="regEmail" required placeholder="your.email@atu.edu.gh">
+                                </div>
+                                <small class="form-hint">Use your ATU student email</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="studentId">Student ID *</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-id-card"></i>
+                                    <input type="text" id="studentId" name="studentId" required placeholder="ATU/2024/0000">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="department">Department *</label>
+                                    <select id="department" name="department" required>
+                                        <option value="">Select Department</option>
+                                        <option value="accounting">Accounting</option>
+                                        <option value="business">Business Administration</option>
+                                        <option value="marketing">Marketing</option>
+                                        <option value="finance">Finance</option>
+                                        <option value="it">Information Technology</option>
+                                        <option value="engineering">Engineering</option>
+                                        <option value="fashion">Fashion & Design</option>
+                                        <option value="hospitality">Hospitality Management</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="level">Level *</label>
+                                    <select id="level" name="level" required>
+                                        <option value="">Select Level</option>
+                                        <option value="100">Level 100</option>
+                                        <option value="200">Level 200</option>
+                                        <option value="300">Level 300</option>
+                                        <option value="400">Level 400</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="regPassword">Password *</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-lock"></i>
+                                    <input type="password" id="regPassword" name="regPassword" required placeholder="Create a strong password">
+                                    <button type="button" class="toggle-password" onclick="togglePassword('regPassword')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                                <small class="form-hint">At least 8 characters with letters and numbers</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="confirmPassword">Confirm Password *</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-lock"></i>
+                                    <input type="password" id="confirmPassword" name="confirmPassword" required placeholder="Re-enter your password">
+                                    <button type="button" class="toggle-password" onclick="togglePassword('confirmPassword')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="terms" required>
+                                    <span>I agree to the <a href="#">Terms and Conditions</a> and <a href="#">Privacy Policy</a></span>
+                                </label>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-block">
+                                <i class="fas fa-user-plus"></i> Create Account
+                            </button>
+
+                            <div class="form-divider">
+                                <span>or register with</span>
+                            </div>
+
+                            <div class="social-login">
+                                <button type="button" class="social-btn google">
+                                    <i class="fab fa-google"></i> Google
+                                </button>
+                                <button type="button" class="social-btn facebook">
+                                    <i class="fab fa-facebook"></i> Facebook
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>ATU Past Questions</h3>
+                    <p>Empowering Accra Technical University students with easy access to academic resources.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="vision.html">Vision</a></li>
+                        <li><a href="mission.html">Mission</a></li>
+                        <li><a href="departments.html">Departments</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="upload.html">Upload Questions</a></li>
+                        <li><a href="help.html">Help Center</a></li>
+                        <li><a href="login.html">Login</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-user"></i> Bafiku Emmanuel (Mr. Bafiku)</li>
+                        <li><i class="fas fa-phone"></i> 0536801965</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Accra Technical University</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ATU Past Questions - Mr. Bafiku for SRC President. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Tab switching
+        const loginTab = document.getElementById('loginTab');
+        const registerTab = document.getElementById('registerTab');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+
+        loginTab.addEventListener('click', () => {
+            loginTab.classList.add('active');
+            registerTab.classList.remove('active');
+            loginForm.style.display = 'block';
+            registerForm.style.display = 'none';
+        });
+
+        registerTab.addEventListener('click', () => {
+            registerTab.classList.add('active');
+            loginTab.classList.remove('active');
+            registerForm.style.display = 'block';
+            loginForm.style.display = 'none';
+        });
+
+        // Toggle password visibility
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            const button = input.parentElement.querySelector('.toggle-password');
+            const icon = button.querySelector('i');
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        // Form validation
+        document.getElementById('registerFormElement').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+            
+            if (password.length < 8) {
+                alert('Password must be at least 8 characters long!');
+                return;
+            }
+            
+            showNotification('Registration successful! Please check your email to verify your account.', 'success');
+            setTimeout(() => {
+                loginTab.click();
+                this.reset();
+            }, 2000);
+        });
+
+        document.getElementById('loginFormElement').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showNotification('Login successful! Redirecting...', 'success');
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1500);
+        });
+    </script>
+</body>
+</html>

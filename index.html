@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATU Past Questions - Mr. Bafiku for SRC President</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- Logo/Brand -->
+            <div class="nav-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span>ATU Past Questions</span>
+            </div>
+
+            <!-- Desktop Navigation Links -->
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="departments.html">Departments</a></li>
+                <li><a href="upload.html">Upload</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html" class="btn-login">Login</a></li>
+            </ul>
+
+            <!-- Hamburger Menu for Mobile -->
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MOBILE SIDE MENU -->
+    <div class="side-menu">
+        <div class="side-menu-header">
+            <h3>Menu</h3>
+            <button class="close-menu">&times;</button>
+        </div>
+        <ul class="side-menu-links">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+            <li><a href="vision.html"><i class="fas fa-eye"></i> Vision</a></li>
+            <li><a href="mission.html"><i class="fas fa-bullseye"></i> Mission</a></li>
+            <li><a href="departments.html"><i class="fas fa-building"></i> Departments</a></li>
+            <li><a href="upload.html"><i class="fas fa-upload"></i> Upload</a></li>
+            <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+            <li><a href="help.html"><i class="fas fa-question-circle"></i> Help</a></li>
+            <li class="settings-toggle">
+                <i class="fas fa-cog"></i> Settings
+                <i class="fas fa-chevron-down arrow"></i>
+            </li>
+            <li class="settings-content">
+                <div class="dark-mode-toggle">
+                    <span>Dark Mode</span>
+                    <label class="switch">
+                        <input type="checkbox" id="darkModeToggle">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </li>
+            <li><a href="login.html" class="mobile-login"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+        </ul>
+    </div>
+
+    <!-- HERO SECTION with Slider -->
+    <section class="hero">
+        <div class="hero-slider">
+            <!-- Slide 1 -->
+            <div class="slide active">
+                <div class="slide-overlay"></div>
+                <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1200&h=600&fit=crop" alt="Students studying">
+                <div class="slide-content">
+                    <h1>Welcome to ATU Past Questions</h1>
+                    <p>Your gateway to academic excellence. Access thousands of past questions and answers.</p>
+                    <div class="hero-buttons">
+                        <a href="departments.html" class="btn btn-primary">Browse Questions</a>
+                        <a href="contact.html" class="btn btn-secondary">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="slide">
+                <div class="slide-overlay"></div>
+                <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=1200&h=600&fit=crop" alt="University campus">
+                <div class="slide-content">
+                    <h1>Vote Mr. Bafiku for SRC President</h1>
+                    <p>Building a brighter future for Accra Technical University students together.</p>
+                    <div class="hero-buttons">
+                        <a href="vision.html" class="btn btn-primary">My Vision</a>
+                        <a href="about.html" class="btn btn-secondary">Learn More</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="slide">
+                <div class="slide-overlay"></div>
+                <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&h=600&fit=crop" alt="Books and studying">
+                <div class="slide-content">
+                    <h1>Empowering Students Through Resources</h1>
+                    <p>Download, preview, and share past questions across all departments and levels.</p>
+                    <div class="hero-buttons">
+                        <a href="upload.html" class="btn btn-primary">Upload Questions</a>
+                        <a href="help.html" class="btn btn-secondary">Need Help?</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slider Controls -->
+        <button class="slider-control prev"><i class="fas fa-chevron-left"></i></button>
+        <button class="slider-control next"><i class="fas fa-chevron-right"></i></button>
+        
+        <!-- Slider Indicators -->
+        <div class="slider-indicators">
+            <span class="indicator active" data-slide="0"></span>
+            <span class="indicator" data-slide="1"></span>
+            <span class="indicator" data-slide="2"></span>
+        </div>
+    </section>
+
+    <!-- ABOUT PREVIEW SECTION -->
+    <section class="about-preview">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&h=500&fit=crop" alt="Mr. Bafiku">
+                </div>
+                <div class="about-content">
+                    <h2>Meet Your Next SRC President</h2>
+                    <h3>Bafiku Emmanuel (Mr. Bafiku)</h3>
+                    <p>Hello, fellow students! I'm <strong>Bafiku Emmanuel</strong>, popularly known as <strong>Mr. Bafiku</strong>, and I'm running for SRC President at Accra Technical University. My mission is simple: to make your academic journey easier, more accessible, and more successful.</p>
+                    <p>This platform is just the beginning of what we can achieve together. Access to past questions shouldn't be a privilege—it should be a right for every ATU student.</p>
+                    <a href="about.html" class="btn btn-primary">Read More About Me</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose This Platform?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-download"></i>
+                    </div>
+                    <h3>Easy Downloads</h3>
+                    <p>Download past questions and answers with a single click. All resources are organized by department, course, and level.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-filter"></i>
+                    </div>
+                    <h3>Smart Filtering</h3>
+                    <p>Quickly find what you need with our advanced filtering system. Search by department, course name, level, or year.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Online Preview</h3>
+                    <p>Preview questions directly in your browser before downloading. Save time and data by viewing first.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-upload"></i>
+                    </div>
+                    <h3>Student Contributions</h3>
+                    <p>Help your fellow students by uploading past questions you have. Together, we build a comprehensive resource library.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Mobile Friendly</h3>
+                    <p>Access resources anytime, anywhere on your phone, tablet, or computer. Fully responsive design.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Quality Assured</h3>
+                    <p>All submissions are reviewed and approved by admins to ensure quality and relevance for students.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUICK STATS SECTION -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-file-alt"></i>
+                    <h3 class="stat-number" data-target="500">0</h3>
+                    <p>Past Questions</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-building"></i>
+                    <h3 class="stat-number" data-target="15">0</h3>
+                    <p>Departments</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-users"></i>
+                    <h3 class="stat-number" data-target="1200">0</h3>
+                    <p>Active Students</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-download"></i>
+                    <h3 class="stat-number" data-target="5000">0</h3>
+                    <p>Downloads</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPARTMENTS PREVIEW -->
+    <section class="departments-preview">
+        <div class="container">
+            <h2 class="section-title">Browse by Department</h2>
+            <p class="section-subtitle">Select your department to access past questions and answers</p>
+            <div class="departments-grid">
+                <a href="departments.html#accounting" class="dept-card">
+                    <div class="dept-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h3>Accounting</h3>
+                    <p>120+ Questions</p>
+                </a>
+
+                <a href="departments.html#business" class="dept-card">
+                    <div class="dept-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3>Business Admin</h3>
+                    <p>95+ Questions</p>
+                </a>
+
+                <a href="departments.html#marketing" class="dept-card">
+                    <div class="dept-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Marketing</h3>
+                    <p>80+ Questions</p>
+                </a>
+
+                <a href="departments.html#finance" class="dept-card">
+                    <div class="dept-icon">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <h3>Finance</h3>
+                    <p>110+ Questions</p>
+                </a>
+
+                <a href="departments.html#it" class="dept-card">
+                    <div class="dept-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Information Tech</h3>
+                    <p>150+ Questions</p>
+                </a>
+
+                <a href="departments.html" class="dept-card view-all">
+                    <div class="dept-icon">
+                        <i class="fas fa-ellipsis-h"></i>
+                    </div>
+                    <h3>View All</h3>
+                    <p>15 Departments</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta">
+        <div class="container">
+            <h2>Join the Movement for Academic Excellence</h2>
+            <p>Together, we can make education more accessible for every ATU student. Vote Mr. Bafiku for SRC President and let's build a better future.</p>
+            <div class="cta-buttons">
+                <a href="vision.html" class="btn btn-primary">See My Vision</a>
+                <a href="contact.html" class="btn btn-secondary">Get in Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>ATU Past Questions</h3>
+                    <p>Empowering Accra Technical University students with easy access to academic resources.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="vision.html">Vision</a></li>
+                        <li><a href="mission.html">Mission</a></li>
+                        <li><a href="departments.html">Departments</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="upload.html">Upload Questions</a></li>
+                        <li><a href="help.html">Help Center</a></li>
+                        <li><a href="login.html">Login</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-user"></i> Bafiku Emmanuel (Mr. Bafiku)</li>
+                        <li><i class="fas fa-phone"></i> 0536801965</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Accra Technical University</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 ATU Past Questions - Mr. Bafiku for SRC President. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
