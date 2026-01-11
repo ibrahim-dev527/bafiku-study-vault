@@ -18,6 +18,8 @@ document.addEventListener('DOMContentLoaded', function() {
     if (hamburger) {
         hamburger.addEventListener('click', function() {
             sideMenu.classList.add('active');
+            hamburger.classList.add('active'); // Add active class for animation
+            
             // Add overlay to body
             const overlay = document.createElement('div');
             overlay.className = 'menu-overlay';
@@ -27,6 +29,7 @@ document.addEventListener('DOMContentLoaded', function() {
             // Close menu when clicking overlay
             overlay.addEventListener('click', function() {
                 sideMenu.classList.remove('active');
+                hamburger.classList.remove('active'); // Remove active class
                 overlay.remove();
             });
         });
@@ -36,6 +39,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (closeMenu) {
         closeMenu.addEventListener('click', function() {
             sideMenu.classList.remove('active');
+            hamburger.classList.remove('active'); // Remove active class
             const overlay = document.querySelector('.menu-overlay');
             if (overlay) overlay.remove();
         });
@@ -565,6 +569,37 @@ document.addEventListener('DOMContentLoaded', function() {
     console.log('%c🎓 ATU Past Questions Platform', 'color: #2563eb; font-size: 24px; font-weight: bold;');
     console.log('%cVote Mr. Bafiku for SRC President!', 'color: #10b981; font-size: 16px;');
     console.log('%cBuilding a better future for ATU students together.', 'color: #f59e0b; font-size: 14px;');
+    
+    /* ===================================
+       CHATBOT AUTO-GREETING
+       =================================== */
+    // Show chatbot notification after 5 seconds
+    setTimeout(() => {
+        const notification = document.querySelector('.chat-notification');
+        if (notification) {
+            notification.style.display = 'flex';
+            // Pulse animation
+            setInterval(() => {
+                notification.style.animation = 'none';
+                setTimeout(() => {
+                    notification.style.animation = 'bounce 1s infinite';
+                }, 10);
+            }, 10000);
+        }
+    }, 5000);
+    
+    // Auto-open chatbot on first visit (optional)
+    if (!localStorage.getItem('chatbotOpened')) {
+        setTimeout(() => {
+            const chatbotToggle = document.getElementById('chatbotToggle');
+            const chatbotContainer = document.getElementById('chatbotContainer');
+            if (chatbotToggle && chatbotContainer) {
+                chatbotContainer.classList.add('active');
+                chatbotToggle.style.display = 'none';
+                localStorage.setItem('chatbotOpened', 'true');
+            }
+        }, 3000); // Open after 3 seconds on first visit
+    }
     
 });
 
