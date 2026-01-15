@@ -321,93 +321,103 @@ document.addEventListener('DOMContentLoaded', function() {
     /* ===================================
        FORM VALIDATION (For Contact, Login, Upload pages)
        =================================== */
-    const forms = document.querySelectorAll('form');
-    
-    forms.forEach(form => {
-        form.addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            // Get all required inputs
-            const inputs = form.querySelectorAll('[required]');
-            let isValid = true;
-            
-            inputs.forEach(input => {
-                // Remove previous error states
-                input.style.borderColor = '';
-                
-                // Check if empty
-                if (!input.value.trim()) {
-                    isValid = false;
-                    input.style.borderColor = 'red';
-                    
-                    // Add error message if doesn't exist
-                    if (!input.nextElementSibling || !input.nextElementSibling.classList.contains('error-message')) {
-                        const errorMsg = document.createElement('span');
-                        errorMsg.className = 'error-message';
-                        errorMsg.style.color = 'red';
-                        errorMsg.style.fontSize = '0.9rem';
-                        errorMsg.textContent = 'This field is required';
-                        input.parentNode.insertBefore(errorMsg, input.nextSibling);
-                    }
-                } else {
-                    // Remove error message if exists
-                    const errorMsg = input.nextElementSibling;
-                    if (errorMsg && errorMsg.classList.contains('error-message')) {
-                        errorMsg.remove();
-                    }
-                    
-                    // Email validation
-                    if (input.type === 'email') {
-                        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                        if (!emailRegex.test(input.value)) {
-                            isValid = false;
-                            input.style.borderColor = 'red';
-                            
-                            const errorMsg = document.createElement('span');
-                            errorMsg.className = 'error-message';
-                            errorMsg.style.color = 'red';
-                            errorMsg.style.fontSize = '0.9rem';
-                            errorMsg.textContent = 'Please enter a valid email';
-                            input.parentNode.insertBefore(errorMsg, input.nextSibling);
-                        }
-                    }
-                    
-                    // Phone validation (Ghanaian format)
-                    if (input.type === 'tel') {
-                        const phoneRegex = /^0[0-9]{9}$/;
-                        if (!phoneRegex.test(input.value.replace(/\s/g, ''))) {
-                            isValid = false;
-                            input.style.borderColor = 'red';
-                            
-                            const errorMsg = document.createElement('span');
-                            errorMsg.className = 'error-message';
-                            errorMsg.style.color = 'red';
-                            errorMsg.style.fontSize = '0.9rem';
-                            errorMsg.textContent = 'Please enter a valid phone number (10 digits)';
-                            input.parentNode.insertBefore(errorMsg, input.nextSibling);
-                        }
+const forms = document.querySelectorAll('form');
+
+forms.forEach(form => {
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // Remove any existing messages
+        form.querySelectorAll('.error-message, .success-message').forEach(el => el.remove());
+
+        // Validation
+        const inputs = form.querySelectorAll('[required]');
+        let isValid = true;
+
+        inputs.forEach(input => {
+            input.style.borderColor = '';
+            const value = input.value.trim();
+
+            // Check empty
+            if (!value) {
+                isValid = false;
+                input.style.borderColor = 'red';
+                if (!input.nextElementSibling || !input.nextElementSibling.classList.contains('error-message')) {
+                    const errorMsg = document.createElement('span');
+                    errorMsg.className = 'error-message';
+                    errorMsg.style.color = 'red';
+                    errorMsg.style.fontSize = '0.9rem';
+                    errorMsg.textContent = 'This field is required';
+                    input.parentNode.insertBefore(errorMsg, input.nextSibling);
+                }
+            } else {
+                // Remove previous error
+                const errorMsg = input.nextElementSibling;
+                if (errorMsg && errorMsg.classList.contains('error-message')) {
+                    errorMsg.remove();
+                }
+
+                // Email validation
+                if (input.type === 'email') {
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(value)) {
+                        isValid = false;
+                        input.style.borderColor = 'red';
+                        const error = document.createElement('span');
+                        error.className = 'error-message';
+                        error.style.color = 'red';
+                        error.style.fontSize = '0.9rem';
+                        error.textContent = 'Please enter a valid email';
+                        input.parentNode.insertBefore(error, input.nextSibling);
                     }
                 }
-            });
-            
-            // If form is valid, show success message
-            if (isValid) {
-                // Create success message
-                const successMsg = document.createElement('div');
-                successMsg.className = 'success-message';
-                successMsg.style.cssText = 'background: #10b981; color: white; padding: 15px; border-radius: 8px; margin-top: 20px; text-align: center;';
-                successMsg.textContent = 'Form submitted successfully! We will get back to you soon.';
-                
-                form.appendChild(successMsg);
-                
-                // Reset form after 2 seconds
-                setTimeout(() => {
-                    form.reset();
-                    successMsg.remove();
-                }, 3000);
+
+                // Phone validation (Ghanaian format)
+                if (input.type === 'tel') {
+                    const phoneRegex = /^0[0-9]{9}$/;
+                    if (!phoneRegex.test(value.replace(/\s/g, ''))) {
+                        isValid = false;
+                        input.style.borderColor = 'red';
+                        const error = document.createElement('span');
+                        error.className = 'error-message';
+                        error.style.color = 'red';
+                        error.style.fontSize = '0.9rem';
+                        error.textContent = 'Please enter a valid phone number (10 digits)';
+                        input.parentNode.insertBefore(error, input.nextSibling);
+                    }
+                }
             }
         });
+
+        if (isValid) {
+            // Send form via EmailJS
+            emailjs.sendForm('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', form)
+                .then(() => {
+                    const successMsg = document.createElement('div');
+                    successMsg.className = 'success-message';
+                    successMsg.style.cssText = 'background: #10b981; color: white; padding: 15px; border-radius: 8px; margin-top: 20px; text-align: center;';
+                    successMsg.textContent = 'Message sent successfully! We will get back to you soon.';
+                    form.appendChild(successMsg);
+
+                    setTimeout(() => {
+                        form.reset();
+                        successMsg.remove();
+                    }, 3000);
+                })
+                .catch(err => {
+                    const errorMsg = document.createElement('div');
+                    errorMsg.className = 'error-message';
+                    errorMsg.style.cssText = 'background: #ef4444; color: white; padding: 15px; border-radius: 8px; margin-top: 20px; text-align: center;';
+                    errorMsg.textContent = 'Failed to send message. Please try again!';
+                    form.appendChild(errorMsg);
+
+                    setTimeout(() => errorMsg.remove(), 3000);
+                    console.error('EmailJS error:', err);
+                });
+        }
     });
+});
+
     
     /* ===================================
        DEPARTMENT FILTER FUNCTIONALITY
@@ -506,24 +516,7 @@ document.addEventListener('DOMContentLoaded', function() {
        FILE UPLOAD PREVIEW
        (For upload.html page)
        =================================== */
-    const fileInputs = document.querySelectorAll('input[type="file"]');
     
-    fileInputs.forEach(input => {
-        input.addEventListener('change', function() {
-            const fileName = this.files[0]?.name || 'No file chosen';
-            
-            // Create or update file name display
-            let fileNameDisplay = this.nextElementSibling;
-            if (!fileNameDisplay || !fileNameDisplay.classList.contains('file-name')) {
-                fileNameDisplay = document.createElement('span');
-                fileNameDisplay.className = 'file-name';
-                fileNameDisplay.style.cssText = 'margin-left: 10px; color: #10b981; font-weight: 500;';
-                this.parentNode.appendChild(fileNameDisplay);
-            }
-            
-            fileNameDisplay.textContent = fileName;
-        });
-    });
     
     /* ===================================
        LOGIN/REGISTER TOGGLE

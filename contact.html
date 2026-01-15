@@ -20,7 +20,7 @@
                 <li><a href="index.html">Home</a></li>
                 <li><a href="about.html">About</a></li>
                 <li><a href="departments.html">Departments</a></li>
-                <li><a href="upload.html">Upload</a></li>
+                <li><a href="contact.html">Upload  (Coming soon)</a></li>
                 <li><a href="contact.html" class="active">Contact</a></li>
                 <li><a href="login.html" class="btn-login">Login</a></li>
             </ul>
@@ -67,7 +67,7 @@
     <!-- PAGE HEADER -->
     <section class="page-header">
         <div class="page-header-overlay"></div>
-        <img src="https://images.unsplash.com/photo-1423666639041-f56000c27a9a?w=1200&h=400&fit=crop" alt="Contact Us">
+        <img src="fashion1.jpeg" alt="Contact Us">
         <div class="page-header-content">
             <h1>Get In Touch</h1>
             <p>We'd love to hear from you</p>
@@ -189,14 +189,14 @@
                             <a href="#" class="social-link twitter">
                                 <i class="fab fa-twitter"></i>
                             </a>
-                            <a href="#" class="social-link instagram">
+                            <a href="https://www.instagram.com/mr.bafiku?igsh=cDRtbHZ2amtuMjNn" target="_blank" class="social-link instagram">
                                 <i class="fab fa-instagram"></i>
                             </a>
                             <a href="#" class="social-link linkedin">
                                 <i class="fab fa-linkedin"></i>
                             </a>
-                            <a href="#" class="social-link whatsapp">
-                                <i class="fab fa-whatsapp"></i>
+                            <a href="https://wa.me/233536801965" target="_blank" class="social-link whatsapp">
+                                <i class="fab fa-whatsapp"></i>whatsapp
                             </a>
                         </div>
                     </div>
@@ -225,9 +225,9 @@
                     <h3>Help Center</h3>
                     <p>Find answers to common questions</p>
                 </a>
-                <a href="upload.html" class="quick-link-card">
+                <a href="about.html" class="quick-link-card">
                     <i class="fas fa-upload"></i>
-                    <h3>Upload Questions</h3>
+                    <h3>Upload Questions (Coming soon) </h3>
                     <p>Contribute to the community</p>
                 </a>
                 <a href="departments.html" class="quick-link-card">
@@ -254,7 +254,7 @@
                     <div class="social-icons">
                         <a href="#"><i class="fab fa-facebook"></i></a>
                         <a href="#"><i class="fab fa-twitter"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.instagram.com/mr.bafiku?igsh=cDRtbHZ2amtuMjNn"><i class="fab fa-instagram"></i></a>
                         <a href="#"><i class="fab fa-linkedin"></i></a>
                     </div>
                 </div>
@@ -270,7 +270,7 @@
                 <div class="footer-col">
                     <h4>Resources</h4>
                     <ul>
-                        <li><a href="upload.html">Upload Questions</a></li>
+                        
                         <li><a href="help.html">Help Center</a></li>
                         <li><a href="login.html">Login</a></li>
                         <li><a href="contact.html">Contact</a></li>
@@ -309,7 +309,7 @@
     <div class="chatbot-header">
         <div class="chatbot-header-info">
             <div class="chatbot-avatar">
-                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" alt="Mr. Bafiku">
+                <img src="Bafiku1.jpeg" alt="Mr. Bafiku"> 
                 <span class="status-indicator"></span>
             </div>
             <div class="chatbot-title">
@@ -441,5 +441,26 @@
 <!-- Load Chatbot CSS and JS -->
 
 <script src="chatbot.js"></script>
+
+  <!-- EmailJS -->
+  <script type="text/javascript" src="https://cdn.emailjs.com/dist/email.min.js"></script>
+  <script>
+    (function() {
+      emailjs.init("hcIabm7Smf2Nff7nw"); // Your public key
+    })();
+
+    document.getElementById('uploadForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      const status = document.getElementById('status');
+      emailjs.sendForm('service_ykzggaw', 'template_d94zt9d', this)
+        .then(() => {
+          status.innerHTML = "<span style='color:green;'>Message sent successfully!</span>";
+          this.reset();
+        }, (error) => {
+          status.innerHTML = "<span style='color:red;'>Failed to send message. Try again!</span>";
+          console.error('EmailJS Error:', error);
+        });
+    });
+  </script>
 </body>
 </html>
